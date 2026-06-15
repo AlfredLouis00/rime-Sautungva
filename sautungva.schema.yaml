@@ -2,29 +2,39 @@
 # encoding: utf-8
 
 schema:
-  schema_id: sautungva
-  name: 邵東話
+  schema_id: sautungva_beta
+  name: 邵東話測試
   version: "0.1"
   author:
     - 轀輬 <alfredlouis0x7@gmail.com>
   description: |
-    「邵東話拼音自編」，以按鍵qrwj輸入五聲（聽感近似的陰陽去聲45皆用j表示）
+    「邵東話拼音魔改」，以按鍵qrwj輸入五聲（聽感近似的陰陽去聲45皆用j表示）
   dependencies:
     - luna_pinyin
-    - kana
+    - japanese
     - oldhangeul
     - cyrillic
-
+    #- phingqiam
+#, trad_tw, trad_hk
+#, 臺灣 , 香港 
 switches:
-  - name: ascii_mode
+  - options: [noop, simplification]
+    states: [ 漢字, 汉字  ]
+    reset: 1
+  - options: [noop, trad_tw]
+    states: [ 大陸, 臺灣  ]
+  - name: ascii_mode 
     reset: 0
     states: [ 中文, 西文 ]
   - name: full_shape
+    reset: 0
     states: [ 半角, 全角 ]
   - name: ascii_punct
+    reset: 0
     states: [ ，。, ，． ]
-  - name: simplification
-    states: [ 漢字, 汉字 ]
+  - name: prediction
+    states: [ 關閉預測, 開啓預測 ]
+    reset: 0
 
 engine:
   processors:
@@ -58,61 +68,169 @@ engine:
     - reverse_lookup_translator
   filters:
     - simplifier
+    - simplifier@trad_tw
+    - simplifier@trad_hk
+    #- reverse_lookup_filter@phingqiam
     - uniquifier
 
+trad_tw:
+  option_name: trad_tw
+  opencc_config: t2tw.json
+  tags: abc
+  tips: none
+  show_in_comment: false
+
+trad_hk:
+  option_name: trad_hk
+  opencc_config: t2hk.json
+  tags: abc
+  tips: none
+  show_in_comment: false
+
+#phingqiam:
+#  dictionary: phingqiam
+#  comment_format:
+ #   - xform/([ktp])1/$1陰入/
+  #  - xform/([ktp])3/$1入/
+   # - xform/1/平/
+    #- xform/2/上/
+    #- xform/3/去/
+
 speller:
-  alphabet: zyxwvutsrqponmljkihgfedcba-
-  initials: abcdefghiklmnopstuvwxyz
+  alphabet: "zyxwvutsrqponmljkihgfedcba"
+  initials: abcdefghjiklmnopqrstuvwxyz
   delimiter: " '"
   algebra:
     #- xform/\d//                 # 無聲調
     - xform/\|.+$//               # 注释
-    - derive/П//
-    - derive/ieu/iu/
-    - derive/uei/ui/
-    - derive/au/ao/
-    - derive/eu/ou/
-    #- derive/[aeiuy]n$/$1ng/
-    #- derive/ang$/an$/
-    - derive/^dz/tz/
-    - derive/^ts/ds/
-    - derive/^tc/dc/
-    - derive/^tc([iy])/ts$1/
-    - derive/^tch([iy])/tsh$1/
-    - derive/^ts([aeuo])/tc$1/
-    - derive/^tsh([aeuo])/tch$1/
-    - derive/[iy]en$/[iy]an$/
-    - derive/(u)ng/$1n/
-    - derive/([iu]a)ng/$1n/
-    - derive/^kh/lh/
-    - derive/^tci/txi/
-    - derive/m([012345])$/n$1/
-    - xform/1$/q/
-    - xform/2$/r/
-    - xform/3$/w/
-    - xform/[45]$/j/
-    - xform/k([0qrwj])/к$1/
-    - xform/p([0qrwj])/п$1/
-    - xform/t([0qrwj])/т$1/
-    - derive/к/k/
-    - derive/к//
-    - derive/п/p/
-    - derive/п//
-    - derive/т/t/
-    - derive/т//
+    - "derive/П//"
+    #- derive/ieu$/iu/
+    #- derive/uei$/ui/
+    # - derive/au$/ao/
+    # - derive/eu$/ou/
+    #- derive/\b([ui])/y$1/
+    #- derive/([aiueo])-/$1$1/
+    #- "derive/\[[a-z]*\]//"
+    #- "derive/\[//"
+    #- "derive/\]//"
+    - derive/\b([aeiouysz]|tsh|dz|ts|ng|n|m)(\d)$/$1$2$2/
+    - fuzz/\b(tsh|dz|tch|ts|tc|th|ph|kh|p|t|k)[aeuiyomng]+(\d)$/$1$2/
+    - fuzz/\b([aoeiuy])[a-z]*(\d)$/$1$2/
+    - fuzz/\b([abcdefghiklmopstuvxyzjrwq])[aeuiyomng]+(\d)$/$1$2/
+    - fuzz/\bn(?!g)[iy][a-z]*(\d)$/n$1/
+    - fuzz/\bng[a-z]*(\d)$/ng$1/
+    - xform/1/q/
+    - xform/2/r/
+    - xform/3/w/
+    - xform/[45]/j/
     - derive/[0qrwj]$//
-    - derive/([auy])n/$1b/
-    - abbrev/^([abcdefghiklmnopstuvxyz])([aoeiuy]).+$/$1/
-    - abbrev/^(ts|dz|tc|tsh|tch|ph|th|kh)([aoeiuy]).+$/$1/
-    - abbrev/^([aoeiuy]).+$/$1/
+    - derive/liang/lia/
+    - derive/\bdz/tz/
+    - derive/\bts/ds/
+    - derive/\btc/dc/
+    - derive/([ui])ang/$1an/
+    - derive/(u)ng/$1n/
+    - derive/([aeiouy])m/$1n/
     
-    
+
+predictor:
+  # predict db file in user directory/shared directory
+  # default to 'predict.db'
+  db: predict.db
+  # max prediction candidates every time
+  # default to 0, which means showing all candidates
+  # you may set it the same with page_size so that period doesn't trigger next page
+  max_candidates: 9
+  # max continuous prediction times
+  # default to 0, which means no limitation
+  # max_iterations: 1
+
 translator:
   dictionary: sautungva
   spelling_hints: 10
   prism: sautungva
   preedit_format:
     - xform/\|.+$//               # 注释
+    - xform/sr/ʂ/
+    - xform/s([aoeu])/с$1/
+    - xform/z([aoeu])/з$1/
+    - xform/tsh([aoeu])/ц$1/
+    - xform/ng/ŋ̍/
+    - xform/ŋ̍([ao])/ŋ$1/
+    - xform/([aoeiuy])ŋ̍/$1ŋ/
+    - xform/m/m̍/
+    - xform/m̍([aoeiu])/m$1/
+    - xform/([aoeiuy])n/$1н/
+    - xform/([aoeiuy])m̍/$1m/
+    - xform/ni/ȵi/
+    - xform/n/n̍/
+    - xform/([ktpʂ]|ts|tc)h/$1ʰ/
+    - xform/([aoeiuy])k/$1k̚/
+    - xform/([aoeiuy])t/$1t̚/
+    - xform/([aoeiuy])p/$1p̚/
+    - xform/eн/ən/
+    - xform/([iy])ən/$1en/
+    - xform/eu/əɯ/
+    - xform/au/aɯ/
+    - xform/ei/еi/
+    - xform/e/ɛ/
+    - xform/c/ɕ/
+    - xform/z([iy])/ʑ$1/
+    - xform/н/n/
+    - xform/е/e/
+    - xform/([sz])/$1ɿ/
+    - xform/ʂ\>/ʂʅ/
+    - xform/ɿʰ/ʰɿ/
+    - xform/ʅʰ/ʰʅ/
+    - xform/h/ɣ/
+    - xform/с/s/
+    - xform/з/z/
+    - xform/ц/tsʰ/
+  comment_format:
+    #- xform/\|.+$//               # 注释
+    - xform/sr/ʂ/
+    - xform/s([aoeu])/с$1/
+    - xform/z([aoeu])/з$1/
+    - xform/tsh([aoeu])/ц$1/
+    - xform/ng/ŋ̍/
+    - xform/ŋ̍([ao])/ŋ$1/
+    - xform/([aoeiuy])ŋ̍/$1ŋ/
+    - xform/m/m̍/
+    - xform/m̍([aoeiu])/m$1/
+    - xform/([aoeiuy])n/$1н/
+    - xform/([aoeiuy])m̍/$1m/
+    - xform/ni/ȵi/
+    - xform/n/n̍/
+    - xform/([ktpʂ]|ts|tc)h/$1ʰ/
+    - xform/([aoeiuy])k/$1k̚/
+    - xform/([aoeiuy])t/$1t̚/
+    - xform/([aoeiuy])p/$1p̚/
+    - xform/eн/ən/
+    - xform/([iy])ən/$1en/
+    - xform/eu/əɯ/
+    - xform/au/aɯ/
+    - xform/ei/еi/
+    - xform/e/ɛ/
+    - xform/c/ɕ/
+    - xform/z([iy])/ʑ$1/
+    - xform/н/n/
+    - xform/е/e/
+    - xform/([sz])/$1ɿ/
+    - xform/ʂ$/ʂʅ/
+    - xform/ɿʰ/ʰɿ/
+    - xform/ʅʰ/ʰʅ/
+    - xform/h/ɣ/
+    - xform/с/s/
+    - xform/з/z/
+    - xform/ц/tsʰ/
+    - xform/0/⁵/
+    - xform/1/⁵⁵/	# ꜀
+    - xform/2/¹²/	# ꜁
+    - xform/3/³²/	# ꜂
+    - xform/4/³⁵/	# ꜄
+    - xform/5/²⁴/	# ꜅
+    - xform/П/普/
+    - xform/allin/all in/
 
 kana:
   tag: kana
@@ -134,7 +252,9 @@ hangeul:
   tips: 〔諺文〕
   closing_tips: 〔邵東話〕
   preedit_format:
-    - "xlit|qwertyuiopasdfghjklzxcvbnmQWERTYADFGZXCV|ㅂㅈㄷㄱㅅㅿㅛㅕㅑㆍㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡᄫᅎᅐДᄼᄾㅱㆁᄛㆆдᅔᅕᅗ|"
+    __include: hangul:/key_to_hangul
+    __append:
+      - "xlit|qwertyuiopasdfghjklzxcvbnmQWERTYADFGZXCV|ㅂㅈㄷㄱㅅㅿㅛㅕㅑㆍㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡᄫᅎᅐДᄼᄾㅱㆁᄛㆆдᅔᅕᅗ|"
 
 cyrillic:
   tag: cyrillic
@@ -238,7 +358,7 @@ hannom:
     - 'xform yr ỷ'
     - 'xform f ph'
   comment_format:
-    - xform/^(.*)$/〔$1〕
+    - xform/\b(.*)$/〔$1〕
     - xform/((ⓗ|ⓥ|◎).+)〕/〕$1/
     - xform/úy/uý/
     - xform/ùy/uỳ/
@@ -264,33 +384,21 @@ reverse_lookup:
 
 punctuator:
   import_preset: default
+  digit_separator_action: commit
 
 key_binder:
   import_preset: default
   bindings:
-    #- { when: always, accept: semicolon, send: m }
-    #- { when: always, accept: colon, send: M }
-    #- { when: always, accept: m, send: minus }
-    #- { when: always, accept: M, send: colon }
-    #- { when: always, accept: q, send: a }
-    #- { when: always, accept: a, send: q }
-    #- { when: always, accept: w, send: z }
-    #- { when: always, accept: z, send: w }
-    #- { when: always, accept: Q, send: A }
-    #- { when: always, accept: A, send: Q }
-    #- { when: always, accept: W, send: Z }
-    #- { when: always, accept: Z, send: W }
-    #- { when: always, accept: Control+semicolon, send: M }
     #- { when: has_menu, accept: Shift_L, send: commit }
-    - { when: paging, accept: comma, send: Page_Up }
-    - { when: has_menu, accept: period, send: Page_Down}
+    #- { when: paging, accept: minus, send: Page_Up }
+    #- { when: has_menu, accept: equal, send: Page_Down}
 
 
 recognizer:
   import_preset: default
   patterns:
     reverse_lookup: "^`[abcdefghijklmnopqrestuvwxyz]*'?$"
-    kana: "^j[abcdefghijkmnopqrestuwxyz-]*'?$"
+    kana: "^j[abcdefghijkmnopqrestuwxyz]*'?$"
     hangeul: "^w[abcdefghijklmnopqrestuvwxyzQWERTYADFGZXCV]*'?$"
-    cyrillic: "^r[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ;]*'?$"
+    cyrillic: "^r[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ]*'?$"
     hannom: "^q[abcdefghijklmnopqrestuvwxyz]*'?$"

@@ -11,16 +11,16 @@ schema:
     「邵東話拼音魔改」，以按鍵qrwj輸入五聲（聽感近似的陰陽去聲45皆用j表示）
   dependencies:
     - luna_pinyin
-    # - kana
-    # - oldhangeul
-    # - cyrillic
-    # - njerchet
+    - japanese
+    - oldhangeul
+    - cyrillic
+    #- phingqiam
 #, trad_tw, trad_hk
 #, 臺灣 , 香港 
-  icon: icon/ciang_khai.ico
 switches:
   - options: [noop, simplification]
     states: [ 漢字, 汉字  ]
+    reset: 1
   - options: [noop, trad_tw]
     states: [ 大陸, 臺灣  ]
   - name: ascii_mode 
@@ -32,10 +32,9 @@ switches:
   - name: ascii_punct
     reset: 0
     states: [ ，。, ，． ]
-  #- name: pinyin
-  #  reset: 1
-  #- send: BACK
-
+  - name: prediction
+    states: [ 關閉預測, 開啓預測 ]
+    reset: 0
 
 engine:
   processors:
@@ -52,31 +51,27 @@ engine:
   segmentors:
     - ascii_segmentor
     - matcher
-    # - affix_segmentor@kana
-    # - affix_segmentor@hangeul
-    # - affix_segmentor@cyrillic
-    # - affix_segmentor@hannom
+    - affix_segmentor@kana
+    - affix_segmentor@hangeul
+    - affix_segmentor@cyrillic
+    - affix_segmentor@hannom
     - abc_segmentor
     - punct_segmentor
     - fallback_segmentor
   translators:
     - punct_translator
     - script_translator
-    # - table_translator@kana
-    # - table_translator@hangeul
-    # - table_translator@cyrillic
-    # - table_translator@hannom
+    - table_translator@kana
+    - table_translator@hangeul
+    - table_translator@cyrillic
+    - table_translator@hannom
     - reverse_lookup_translator
   filters:
     - simplifier
     - simplifier@trad_tw
     - simplifier@trad_hk
-    #- simplifier@pinyin
-    - reverse_lookup_filter@luna_pinyin
+    #- reverse_lookup_filter@phingqiam
     - uniquifier
-
-luna_pinyin:
-  dictionary: njerchet
 
 trad_tw:
   option_name: trad_tw
@@ -92,71 +87,75 @@ trad_hk:
   tips: none
   show_in_comment: false
 
+#phingqiam:
+#  dictionary: phingqiam
+#  comment_format:
+ #   - xform/([ktp])1/$1陰入/
+  #  - xform/([ktp])3/$1入/
+   # - xform/1/平/
+    #- xform/2/上/
+    #- xform/3/去/
+
 speller:
   alphabet: "zyxwvutsrqponmljkihgfedcba"
-  initials: abcdefghiklmnopstuvwxyz
+  initials: abcdefghjiklmnopqrstuvwxyz
   delimiter: " '"
   algebra:
     #- xform/\d//                 # 無聲調
     - xform/\|.+$//               # 注释
-    - "derive/П//"
+    - "derive/[ПВ]//"
+
     #- derive/ieu$/iu/
-    #- derive/cie/cue/
     #- derive/uei$/ui/
-    #- derive/au$/ao/
-    #- derive/eu$/ou/
-    #- derive/^tc/yc/
-    #- derive/[aeiuy]n$/$1ng/
-    #- derive/ang$/an$/
-    - derive/^dz/tz/
-    - derive/^ts/ds/
-    - derive/^tc/dc/
-    #- derive/^tc([iy])/tx$1/
-    #- derive/^t/y/
-    #- derive/ng/nf/
-    #- derive/ng/nh/
-    #- derive/^([bpmfdtnlgkhscz])e([iu])/$1z$2/
-    #- derive/^([ptk])h([aeou])/$1j$2/
-    #- derive/^(ts)h([aeou])/$1j$2/
-    #- derivr/^(tc)h([iy])/$1j$2/
-    #- derive/^tc([iy])/ts$1/
-    #- derive/^tch([iy])/tsh$1/
-    #- derive/^ts([aeuo])/tc$1/
-    #- derive/^tsh([aeuo])/tch$1/
-    #- derive/[iy]en$/[iy]an/
-    - derive/([ui])ang/$1an/
-    - derive/(u)ng/$1n/
-    - derive/([aeiouy])m/$1n/
-    #- derive/^kh/lh/
-    #- derive/^([ui])/y$1/
-    - xform/1$/q/
-    - xform/2$/r/
-    - xform/3$/w/
-    - xform/[45]$/j/
-    - derive/[0qrwj]$//
-    - derive/([aieuy])n/$1b/
-    #- derive/^ng/bg/
-    - derive/liang/lia/
+    # - derive/au$/ao/
+    # - derive/eu$/ou/
+    #- derive/\b([ui])/y$1/
     #- derive/([aiueo])-/$1$1/
     #- "derive/\[[a-z]*\]//"
     #- "derive/\[//"
     #- "derive/\]//"
-    - fuzz/^(ts|dz|tc|tsh|tch|[tpk]h)[aeuiyo].+$/$1/
-    - fuzz/^([aoeiu]).+$/$1/
-    - fuzz/^([abcdefghikmnopstuvxz])[aeuiyo].+$/$1/
-    - fuzz/^y[ean].+$/y/
-    - fuzz/^l[aeuiyo].+$/l/
-    #- derive/^(ts|dz|tc|tsh|tch|ph|th|kh)([aoeiuy]).+$/$1/
-    #- derive/^([aoeiuy]).+$/$1/
-    #- derive/^([abcdefghiklmnopstuvxyz])([aoeiuy]).+$/$1/
+    - derive/([ie])ng/$1n/
+    - derive/([aieuyo])m/$1n/
+    - derive/[ptk]([0-9])/$1/
+    - derive/\b([aeiouysz]|tsh|dz|ts|ng|n|m)(\d)$/$1$2$2/
+    - fuzz/\b(tsh|dz|tch|ts|tc|th|ph|kh|p|t|k)[aeuiyomng]+(\d)$/$1$2/
+    - fuzz/\b([aoeiuy])[a-z]*(\d)$/$1$2/
+    - fuzz/\b([abcdefghiklmopstuvxyzjrwq])[aeuiyomng]+(\d)$/$1$2/
+    - fuzz/\bn(?!g)[iy][a-z]*(\d)$/n$1/
+    - fuzz/\bng[a-z]*(\d)$/ng$1/
+    - xform/1/q/
+    - xform/2/r/
+    - xform/3/w/
+    - xform/[45]/j/
+    - derive/[0qrwj]$//
+    - derive/liang/lia/
+    - derive/\bdz/tz/
+    - derive/\bts/ds/
+    - derive/\btc/dc/
+    - derive/([ui])ang/$1an/
+    - derive/(u)ng/$1n/
+    - derive/([aeiouy])m/$1n/
     
-    
+
+predictor:
+  # predict db file in user directory/shared directory
+  # default to 'predict.db'
+  db: predict.db
+  # max prediction candidates every time
+  # default to 0, which means showing all candidates
+  # you may set it the same with page_size so that period doesn't trigger next page
+  max_candidates: 9
+  # max continuous prediction times
+  # default to 0, which means no limitation
+  # max_iterations: 1
+
 translator:
-  dictionary: sautungva
-  spelling_hints: false
+  dictionary: sautungva_beta
+  spelling_hints: 10
   prism: sautungva_beta
   preedit_format:
     - xform/\|.+$//               # 注释
+    - xform/sr/ʂ/
     - xform/s([aoeu])/с$1/
     - xform/z([aoeu])/з$1/
     - xform/tsh([aoeu])/ц$1/
@@ -169,7 +168,7 @@ translator:
     - xform/([aoeiuy])m̍/$1m/
     - xform/ni/ȵi/
     - xform/n/n̍/
-    - xform/([ktp]|ts|tc)h/$1ʰ/
+    - xform/([ktpʂ]|ts|tc)h/$1ʰ/
     - xform/([aoeiuy])k/$1k̚/
     - xform/([aoeiuy])t/$1t̚/
     - xform/([aoeiuy])p/$1p̚/
@@ -184,13 +183,16 @@ translator:
     - xform/н/n/
     - xform/е/e/
     - xform/([sz])/$1ɿ/
+    - xform/ʂ\>/ʂʅ/
     - xform/ɿʰ/ʰɿ/
+    - xform/ʅʰ/ʰʅ/
     - xform/h/ɣ/
     - xform/с/s/
     - xform/з/z/
     - xform/ц/tsʰ/
   comment_format:
     #- xform/\|.+$//               # 注释
+    - xform/sr/ʂ/
     - xform/s([aoeu])/с$1/
     - xform/z([aoeu])/з$1/
     - xform/tsh([aoeu])/ц$1/
@@ -203,7 +205,7 @@ translator:
     - xform/([aoeiuy])m̍/$1m/
     - xform/ni/ȵi/
     - xform/n/n̍/
-    - xform/([ktp]|ts|tc)h/$1ʰ/
+    - xform/([ktpʂ]|ts|tc)h/$1ʰ/
     - xform/([aoeiuy])k/$1k̚/
     - xform/([aoeiuy])t/$1t̚/
     - xform/([aoeiuy])p/$1p̚/
@@ -218,7 +220,9 @@ translator:
     - xform/н/n/
     - xform/е/e/
     - xform/([sz])/$1ɿ/
+    - xform/ʂ$/ʂʅ/
     - xform/ɿʰ/ʰɿ/
+    - xform/ʅʰ/ʰʅ/
     - xform/h/ɣ/
     - xform/с/s/
     - xform/з/z/
@@ -230,144 +234,148 @@ translator:
     - xform/4/³⁵/	# ꜄
     - xform/5/²⁴/	# ꜅
     - xform/П/普/
+    - xform/В/文/
+    - xform/allin/all in/
 
-# kana:
-#   tag: kana
-#   dictionary: japanese
-#   spelling_hints: 10
-#   #enable_user_dict: false
-#   prefix: 'j'
-#   suffix: "'"
-#   tips: 〔假名〕
-#   closing_tips: 〔邵東話〕
+kana:
+  tag: kana
+  dictionary: japanese
+  spelling_hints: 10
+  #enable_user_dict: false
+  prefix: 'j'
+  suffix: "'"
+  tips: 〔假名〕
+  closing_tips: 〔邵東話〕
 
-# hangeul:
-#   tag: hangeul
-#   dictionary: oldhangeul
-#   spelling_hints: 10
-#   enable_user_dict: false
-#   prefix: 'w'
-#   suffix: "'"
-#   tips: 〔諺文〕
-#   closing_tips: 〔邵東話〕
-#   preedit_format:
-#     - "xlit|qwertyuiopasdfghjklzxcvbnmQWERTYADFGZXCV|ㅂㅈㄷㄱㅅㅿㅛㅕㅑㆍㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡᄫᅎᅐДᄼᄾㅱㆁᄛㆆдᅔᅕᅗ|"
+hangeul:
+  tag: hangeul
+  dictionary: oldhangeul
+  spelling_hints: 10
+  enable_user_dict: false
+  prefix: 'w'
+  suffix: "'"
+  tips: 〔諺文〕
+  closing_tips: 〔邵東話〕
+  preedit_format:
+    __include: hangul:/key_to_hangul
+    __append:
+      - "xlit|qwertyuiopasdfghjklzxcvbnmQWERTYADFGZXCV|ㅂㅈㄷㄱㅅㅿㅛㅕㅑㆍㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡᄫᅎᅐДᄼᄾㅱㆁᄛㆆдᅔᅕᅗ|"
 
-# cyrillic:
-#   tag: cyrillic
-#   dictionary: cyrillic
-#   spelling_hints: 10
-#   enable_user_dict: false
-#   prefix: 'r'
-#   suffix: "'"
-#   tips: 〔西方字母〕
-#   closing_tips: 〔邵東話〕
+cyrillic:
+  tag: cyrillic
+  dictionary: cyrillic
+  spelling_hints: 10
+  enable_user_dict: false
+  prefix: 'r'
+  suffix: "'"
+  tips: 〔西方字母〕
+  closing_tips: 〔邵東話〕
 
-# hannom:
-#   tag: hannom
-#   dictionary: newhannom
-#   spelling_hints: 10
-#   enable_user_dict: false
-#   prefix: 'q'
-#   suffix: "'"
-#   tips: 〔漢喃〕
-#   closing_tips: 〔邵東話〕
-#   preedit_format:
-#     - xform/(ⓗ|ⓥ|◎).+$//
-#     - 'xform ([aeiouâăôê])(ng|nh|ch)([sfjxr]) $1$3$2'
-#     - 'xform ([aeiouâăôê])([iunptckmy])([sfjxr]) $1$3$2'
-#     - 'xform ([ae])([ou])([sfjxr]) $1$3$2'
-#     - 'xform (aw|ow|uw|w)([iunptckmy])([sfjxr]) $1$3$2'
-#     - 'xform (aw|ow|uw|w)(ng|nh|ch)([sfjxr]) $1$3$2'
-#     - 'xform (u|uw|i|w)(a)([sfjxr])$ $1$3$2'
-#     - 'xform (gi)([sfjxr])(a) $1$3$2'
-#     - 'xform (u)([sfjxr])(y) $1$3$2'
-#     - 'xform (huy)(nh)([sfjxr]) $1$3$2'
-#     - 'xform qu([sfjxr])i qui$1'
-#     - 'xform z '
-#     - 'xform dd đ'
-#     - 'xform aa â'
-#     - 'xform âs ấ'
-#     - 'xform âf ầ'
-#     - 'xform âj ậ'
-#     - 'xform âx ẫ'
-#     - 'xform âr ẩ'
-#     - 'xform aw ă'
-#     - 'xform ăs ắ'
-#     - 'xform ăf ằ'
-#     - 'xform ăj ặ'
-#     - 'xform ăx ẵ'
-#     - 'xform ăr ẳ'
-#     - 'xform oo ô'
-#     - 'xform ôs ố'
-#     - 'xform ôf ồ'
-#     - 'xform ôj ộ'
-#     - 'xform ôx ỗ'
-#     - 'xform ôr ổ'
-#     - 'xform ee ê'
-#     - 'xform ês ế'
-#     - 'xform êf ề'
-#     - 'xform êj ệ'
-#     - 'xform êx ễ'
-#     - 'xform êr ể'
-#     - 'xform ow ơ'
-#     - 'xform ơs ớ'
-#     - 'xform ơf ờ'
-#     - 'xform ơj ợ'
-#     - 'xform ơx ỡ'
-#     - 'xform ơr ở'
-#     - 'xform uw ư'
-#     - 'xform w ư'
-#     - 'xform ưs ứ'
-#     - 'xform ưf ừ'
-#     - 'xform ưj ự'
-#     - 'xform ưx ữ'
-#     - 'xform ưr ử'
-#     - 'xform as á'
-#     - 'xform af à'
-#     - 'xform aj ạ'
-#     - 'xform ax ã'
-#     - 'xform ar ả'
-#     - 'xform is í'
-#     - 'xform if ì'
-#     - 'xform ij ị'
-#     - 'xform ix ĩ'
-#     - 'xform ir ỉ'
-#     - 'xform us ú'
-#     - 'xform uf ù'
-#     - 'xform uj ụ'
-#     - 'xform ux ũ'
-#     - 'xform ur ủ'
-#     - 'xform es é'
-#     - 'xform ef è'
-#     - 'xform ej ẹ'
-#     - 'xform ex ẽ'
-#     - 'xform er ẻ'
-#     - 'xform os ó'
-#     - 'xform of ò'
-#     - 'xform oj ọ'
-#     - 'xform ox õ'
-#     - 'xform or ỏ'
-#     - 'xform ys ý'
-#     - 'xform yf ỳ'
-#     - 'xform yj ỵ'
-#     - 'xform yx ỹ'
-#     - 'xform yr ỷ'
-#     - 'xform f ph'
-#   comment_format:
-#     - xform/^(.*)$/〔$1〕
-#     - xform/((ⓗ|ⓥ|◎).+)〕/〕$1/
-#     - xform/úy/uý/
-#     - xform/ùy/uỳ/
-#     - xform/ủy/uỷ/
-#     - xform/ụy/uỵ/
-#     - xform/ũy/uỹ/
-#     - xform/(qu|k|l|h|v|m|t|s)y/$1i/
-#     - xform/(qu|k|l|h|v|m|t|s)ỳ/$1ì/
-#     - xform/(qu|k|l|h|v|m|t|s)ý/$1í/
-#     - xform/(qu|k|l|h|v|m|t|s)ỵ/$1ị/
-#     - xform/(qu|k|l|h|v|m|t|s)ỹ/$1ĩ/
-#     - xform/(qu|k|l|h|v|m|t|s)ỷ/$1ỉ/
+hannom:
+  tag: hannom
+  dictionary: newhannom
+  spelling_hints: 10
+  enable_user_dict: false
+  prefix: 'q'
+  suffix: "'"
+  tips: 〔漢喃〕
+  closing_tips: 〔邵東話〕
+  preedit_format:
+    - xform/(ⓗ|ⓥ|◎).+$//
+    - 'xform ([aeiouâăôê])(ng|nh|ch)([sfjxr]) $1$3$2'
+    - 'xform ([aeiouâăôê])([iunptckmy])([sfjxr]) $1$3$2'
+    - 'xform ([ae])([ou])([sfjxr]) $1$3$2'
+    - 'xform (aw|ow|uw|w)([iunptckmy])([sfjxr]) $1$3$2'
+    - 'xform (aw|ow|uw|w)(ng|nh|ch)([sfjxr]) $1$3$2'
+    - 'xform (u|uw|i|w)(a)([sfjxr])$ $1$3$2'
+    - 'xform (gi)([sfjxr])(a) $1$3$2'
+    - 'xform (u)([sfjxr])(y) $1$3$2'
+    - 'xform (huy)(nh)([sfjxr]) $1$3$2'
+    - 'xform qu([sfjxr])i qui$1'
+    - 'xform z '
+    - 'xform dd đ'
+    - 'xform aa â'
+    - 'xform âs ấ'
+    - 'xform âf ầ'
+    - 'xform âj ậ'
+    - 'xform âx ẫ'
+    - 'xform âr ẩ'
+    - 'xform aw ă'
+    - 'xform ăs ắ'
+    - 'xform ăf ằ'
+    - 'xform ăj ặ'
+    - 'xform ăx ẵ'
+    - 'xform ăr ẳ'
+    - 'xform oo ô'
+    - 'xform ôs ố'
+    - 'xform ôf ồ'
+    - 'xform ôj ộ'
+    - 'xform ôx ỗ'
+    - 'xform ôr ổ'
+    - 'xform ee ê'
+    - 'xform ês ế'
+    - 'xform êf ề'
+    - 'xform êj ệ'
+    - 'xform êx ễ'
+    - 'xform êr ể'
+    - 'xform ow ơ'
+    - 'xform ơs ớ'
+    - 'xform ơf ờ'
+    - 'xform ơj ợ'
+    - 'xform ơx ỡ'
+    - 'xform ơr ở'
+    - 'xform uw ư'
+    - 'xform w ư'
+    - 'xform ưs ứ'
+    - 'xform ưf ừ'
+    - 'xform ưj ự'
+    - 'xform ưx ữ'
+    - 'xform ưr ử'
+    - 'xform as á'
+    - 'xform af à'
+    - 'xform aj ạ'
+    - 'xform ax ã'
+    - 'xform ar ả'
+    - 'xform is í'
+    - 'xform if ì'
+    - 'xform ij ị'
+    - 'xform ix ĩ'
+    - 'xform ir ỉ'
+    - 'xform us ú'
+    - 'xform uf ù'
+    - 'xform uj ụ'
+    - 'xform ux ũ'
+    - 'xform ur ủ'
+    - 'xform es é'
+    - 'xform ef è'
+    - 'xform ej ẹ'
+    - 'xform ex ẽ'
+    - 'xform er ẻ'
+    - 'xform os ó'
+    - 'xform of ò'
+    - 'xform oj ọ'
+    - 'xform ox õ'
+    - 'xform or ỏ'
+    - 'xform ys ý'
+    - 'xform yf ỳ'
+    - 'xform yj ỵ'
+    - 'xform yx ỹ'
+    - 'xform yr ỷ'
+    - 'xform f ph'
+  comment_format:
+    - xform/\b(.*)$/〔$1〕
+    - xform/((ⓗ|ⓥ|◎).+)〕/〕$1/
+    - xform/úy/uý/
+    - xform/ùy/uỳ/
+    - xform/ủy/uỷ/
+    - xform/ụy/uỵ/
+    - xform/ũy/uỹ/
+    - xform/(qu|k|l|h|v|m|t|s)y/$1i/
+    - xform/(qu|k|l|h|v|m|t|s)ỳ/$1ì/
+    - xform/(qu|k|l|h|v|m|t|s)ý/$1í/
+    - xform/(qu|k|l|h|v|m|t|s)ỵ/$1ị/
+    - xform/(qu|k|l|h|v|m|t|s)ỹ/$1ĩ/
+    - xform/(qu|k|l|h|v|m|t|s)ỷ/$1ỉ/
 
 reverse_lookup:
   dictionary: luna_pinyin
@@ -379,36 +387,13 @@ reverse_lookup:
     - xform/([nl])ue/$1üe/
     - xform/([jqxy])v/$1u/
 
-#pinyin:
-#    opencc_config: pinyin.json
-#    option_name: pinyin
-#    show_in_comment: true
-#    comment_format:
-#      - xform/&nbsp/ /
-#    tags:
-#      - abc
-#    tips: all
-
 punctuator:
   import_preset: default
+  digit_separator_action: commit
 
 key_binder:
   import_preset: default
-  # bindings:
-    #- { when: always, accept: minus, send: minus }
-    #- { when: always, accept: semicolon, send: m }
-    #- { when: always, accept: colon, send: M }
-    #- { when: always, accept: m, send: semicolon }
-    #- { when: always, accept: M, send: colon }
-    #- { when: always, accept: q, send: a }
-    #- { when: always, accept: a, send: q }
-    #- { when: always, accept: w, send: z }
-    #- { when: always, accept: z, send: w }
-    #- { when: always, accept: Q, send: A }
-    #- { when: always, accept: A, send: Q }
-    #- { when: always, accept: W, send: Z }
-    #- { when: always, accept: Z, send: W }
-    #- { when: always, accept: Shift_L+semicolon, send: M }
+  bindings:
     #- { when: has_menu, accept: Shift_L, send: commit }
     #- { when: paging, accept: minus, send: Page_Up }
     #- { when: has_menu, accept: equal, send: Page_Down}
@@ -418,8 +403,7 @@ recognizer:
   import_preset: default
   patterns:
     reverse_lookup: "^`[abcdefghijklmnopqrestuvwxyz]*'?$"
-    # kana: "^j[abcdefghijkmnopqrestuwxyz]*'?$"
-    # hangeul: "^w[abcdefghijklmnopqrestuvwxyzQWERTYADFGZXCV]*'?$"
-    # cyrillic: "^r[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ]*'?$"
-    # hannom: "^q[abcdefghijklmnopqrestuvwxyz]*'?$"
-
+    kana: "^j[abcdefghijkmnopqrestuwxyz]*'?$"
+    hangeul: "^w[abcdefghijklmnopqrestuvwxyzQWERTYADFGZXCV]*'?$"
+    cyrillic: "^r[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ]*'?$"
+    hannom: "^q[abcdefghijklmnopqrestuvwxyz]*'?$"

@@ -54,7 +54,7 @@ speller:
   algebra:
     - xform/\|.+$//               # 注释
     - xform/[12345]//
-    - derive/([aei])n$/$1ng/
+    - derive/([ei])n$/$1ng/
     - derive/^dd/d/
     - derive/^(gg)/g/
     - derive/^(bb)/b/
@@ -62,7 +62,11 @@ speller:
     - derive/^(jj)/j/
     - derive/^(hh)/h/
     - derive/([fmbp])ong/$1eng/
-    - derive/(a)ng$/$1n/
+    - derive/(o)ng$/$1n/
+    - derive/([^iu])ang/$1an
+    - derive/ou/o/
+    #- derive/w/v/
+    #- derive/([rszmn]).+$/$1/
     - derive/^ng//
     - fuzz/^([a-z]).+$/$1/
 

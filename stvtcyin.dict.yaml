@@ -1,0 +1,97 @@
+---
+name: "stvtcyin"
+version: "23.8.1"
+sort: by_weight
+use_preset_vocabulary: false
+max_phrase_length: 7
+min_phrase_weight: 100
+...
+ㄅ	tcy4 in1 p
+ㄆ	tcy4 in1 ph
+ㆠ	tcy4 in1 b
+ㄇ	tcy4 in1 m
+ㄈ	tcy4 in1 f
+ㄪ	tcy4 in1 v
+ㄉ	tcy4 in1 t
+ㄊ	tcy4 in1 th
+ㄋ	tcy4 in1 ln
+ㄌ	tcy4 in1 l
+ㄫ	tcy4 in1 ng
+ㄬ	tcy4 in1 n
+ㄍ	tcy4 in1 k
+ㄎ	tcy4 in1 kh
+ㆣ	tcy4 in1 g
+ㄏ	tcy4 in1 x
+ㄐ	tcy4 in1 tc
+ㄑ	tcy4 in1 tch
+ㆢ	tcy4 in1 dzj
+ㄒ	tcy4 in1 c
+ㄓ	tcy4 in1 tsr
+ㄔ	tcy4 in1 tsrh
+ㄕ	tcy4 in1 sr
+ㄖ	tcy4 in1 zj
+ㄗ	tcy4 in1 ts
+ㆡ	tcy4 in1 dz
+ㄘ	tcy4 in1 tsh
+ㄙ	tcy4 in1 s
+ㄧ	tcy4 in1 i
+ㄨ	tcy4 in1 u
+ㄩ	tcy4 in1 y
+ㄚ	tcy4 in1 a
+ㄧㄚ	tcy4 in1 ia
+ㄨㄚ	tcy4 in1 ua
+ㄩㄚ	tcy4 in1 ya
+ㄛ	tcy4 in1 o
+ㄧㄛ	tcy4 in1 io
+ㄨㄛ	tcy4 in1 uo
+ㄜ	tcy4 in1 e
+ㄝ	tcy4 in1 e
+ㄧㄝ	tcy4 in1 ie
+ㄨㄝ	tcy4 in1 ue
+ㄩㄝ	tcy4 in1 ye
+ㄞ	tcy4 in1 ai
+ㄧㄞ	tcy4 in1 iai
+ㄨㄞ	tcy4 in1 ai
+ㄟ	tcy4 in1 ei
+ㄨㄟ	tcy4 in1 uei
+ㄠ	tcy4 in1 au
+ㄧㄠ	tcy4 in1 iau
+ㄡ	tcy4 in1 eu
+ㄧㄡ	tcy4 in1 ieu
+ㄢ	tcy4 in1 an
+ㄧㄢ	tcy4 in1 ian
+ㄨㄢ	tcy4 in1 uan
+ㄩㄢ	tcy4 in1 yan
+ㄣ	tcy4 in1 en
+ㄧㄣ	tcy4 in1 in
+ㄨㄣ	tcy4 in1 uen
+ㄩㄣ	tcy4 in1 yn
+ㄤ	tcy4 in1 ang
+ㄧㄤ	tcy4 in1 iang
+ㄨㄤ	tcy4 in1 uang
+ㄥ	tcy4 in1 eng
+ㄧㄥ	tcy4 in1 ing
+ㄨㄥ	tcy4 in1 ung
+ㄩㄥ	tcy4 in1 yng
+ㄦ	tcy4 in1 er
+ㄭ	tcy4 in1 ii
+ˇ	tcy4 in1 zang3 sen1
+ˋ	tcy4 in1 khe4 sen1
+ˊ	tcy4 in1 iang2 bin2
+·	tcy4 in1 tchin1 sen1
+ㆩ	tcy4 in1 ann||[ã]
+ㆦ	tcy4 in1 o||[ɔ]
+ㆧ	tcy4 in1 onn||[ɔ̃]
+ㆤ	tcy4 in1 e||[e]
+ㆥ	tcy4 in1 enn||[ẽ]
+ㆮ	tcy4 in1 ainn||[ãĩ]
+ㆯ	tcy4 in1 aunn||[ãũ]
+ㆰ	tcy4 in1 am||[am]
+ㆱ	tcy4 in1 om||[ɔm]
+ㆬ	tcy4 in1 m||[m̍]m做韵
+ㆲ	tcy4 in1 ong||[ɔŋ]
+ㆭ	tcy4 in1 ng||ŋ̍]ng做韵
+ㆪ	tcy4 in1 inn||[ĩ]
+ㆳ	tcy4 in1 inn||[ĩ]
+ㆫ	tcy4 in1 unn||[ũ]
+ㄧㆫ	tcy4 in1 iunn||[ĩũ]

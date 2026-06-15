@@ -1,0 +1,6 @@
+patch: 
+  "schema/+": 
+    icon: icon/ciang-khai.ico
+    ascii_icon: icon/ascii.ico
+  'engine/processors/@before 0': predictor
+  'engine/translators/@before 0': predict_translator

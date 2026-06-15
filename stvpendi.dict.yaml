@@ -6,6 +6,83 @@ use_preset_vocabulary: false
 max_phrase_length: 7
 min_phrase_weight: 100
 ...
+# 表達
+慪氣	ngeu4 tchi5
+晚晚	man3 man0
+俾跤子	pan4 kau1 ts3||摔跤
+逗愛	teu1 ngai4
+下飯	ha5 van5
+阿飛	a1 fei1||流氓
+阿婆娘	a1 bo2 niang2||丈母娘
+爹爹	tia1 tia1
+老爹	lau3 tia1
+入哄	nia4 xung3
+入蟹	nia4 xa3
+入蟹惺	nia4 xa3 cin3
+入褚	nia4 tcyen3
+何咖	ho2 ka1
+毳毳	xa1 xa1
+貓兒	mau1 nieu1
+貓兒	mau1 ni1
+茅厠	mau2 s0
+冰糖柑
+鄉裏別
+今日	tci1 z5
+霉豆腐
+便宜	bien2 nie0
+便宜	bien2 nien0
+逐隊
+逐腳
+爺像崽
+橫直
+架勢		9999999
+芫荽菜
+少娘失教
+螞蟻	ma3 nieu0
+螞蟻子	ma3 nieu0 ts3
+殼殼
+報紙殼殼
+喫多哩屙痢
+屙痢
+鬧咆哩
+柑子	kan1 ts3
+沒緊
+爾郎家	n3 la3 ka1
+明日	mei2 z5	99999999999
+去趟
+扯證
+圓子
+氹氹	dang5 dang0
+惡八婆
+不睏
+搞飯
+趕場
+箇多	ku3 to1
+來滴
+慣肆
+餳糖
+泥巴濘濘哩
+濘濘
+辦酒
+嘓嘓叫
+烏漆墨黑	u1 tchi1 ma1 xe1
+高頭
+高頭	kau1 leu2||dəɯ¹²音變
+階基	kai1 tci1
+不咎	ng5 dzau5
+好遠哩
+好捱
+腳筋
+大室
+好滴
+大勢
+大全家
+大前家
+大齊家
+理渠
+爺老子
+忘記哩
+過生
 睏不着	khuen5 ng4 tsho5
 睏不着	khuen5 pu4 tsho5
 吃不落
@@ -14,6 +91,7 @@ min_phrase_weight: 100
 學話	xo4 va5
 學舌	xo4 se4
 兩市鎮
+味不過
 味起
 安不得
 嫲屁	ma2 phi5
@@ -52,12 +130,15 @@ min_phrase_weight: 100
 吊睛
 箇隻
 張飯
+復臨舍
+中樓
+研樓
+水教
+二教
+電教
+總圖
+德圖
 爙菜
-九縣三區
-德智
-天馬
-麓山
-麓山南路
 他哩
 渠哩
 我哩
@@ -65,13 +146,33 @@ min_phrase_weight: 100
 爾哩
 街溜子
 溜街
+
+# 專有名詞
+婁底	leu2 ti3
+邵東	sau4 tung1
+邵東話	sau4 tung1 va5
+九縣三區
+德智
+天馬
+麓山
+麓山南路
+邵東市		99999999
+老郵電局
+電信大樓
+1814線	iau1 pa1 iau1 s4 cien4
+北嶺路
+衡寶路
+寶慶府
+東路
+南路
 宋家塘
 牛馬司
-寧家壠
+寧家壠	ni4 ka1 lung2
 兩市鎮
 兩市塘
 火廠坪
 團山
+邵東一中
 邵東三中
 十三中
 三中
@@ -140,4 +241,14 @@ min_phrase_weight: 100
 黃家壩水庫
 金龍山
 天臺山
+紅土嶺
+紅嶺路
+金龍大道
 天臺山水庫
+前進樓
+綜樓
+水府廟
+後湖
+四史
+登高路
+自訓隊

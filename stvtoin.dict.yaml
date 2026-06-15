@@ -6,6 +6,90 @@ use_preset_vocabulary: false
 max_phrase_length: 7
 min_phrase_weight: 100
 ...
+筆直	pia1 tsh4
+大佬	dai5 lau3
+快樂	khuai5 lo4
+參考	tshan1 khau3
+什麼	zen2 mo3				#什 訓讀
+仍然	hen2 ts3
+音樂	in1 io1
+音樂	in1 ye1
+咖啡	cafe
+渠道	dzy5 tau5
+渠道	dzy5 dau5
+挺長	thin3 dzang2
+換行	vang5 hang2
+還行	hai2 zin2
+JLPT	jlpt
+Rime	rime
+RIME	rime
+不考
+不開心
+仔細	ts3 ci4
+孜然	ts3 zan2
+U盤	u ban2
+硬核	in4 xe4
+嗯哼	n2 hng1
+制度	ts4 du5
+製作	ts4 tso4
+製造	ts4 tsau4
+直接	tsh5 tcie4
+體系	thi3 ci4
+歧視	dzi2 z5
+姑爺	ku1 i2
+大爺	dai5 i2
+二爺	e4 i2
+三爺	sam1 i2
+四爺	s4 i2
+小爺	ciau3 i2
+外爺	uai4 i0
+不錯	pu4 tsho5
+巴掌	pa1 tsang3
+慕課	mooc
+慕課	mo4 kho5
+萵笋	o1 sen3	100000
+忐忑	than3 the5
+彷彿	fang3 vu2
+着急	tsau4 tci1
+B站	b tsan4
+B站	pi1 tsan4
+B站	bi tsan4
+Pokémon	p o k e m o n
+甄嬛傳	tsen1 vang2 dzyen5
+尤克萊利琴	ukulele
+尤克萊利	ukulele
+尤克里里	ukulele
+藉口	tcie4 kheu3
+一豎	i4 zy5
+UP主	u p tcy3
+太差	thai5 tsha1
+還原	vang2 yen2
+栓Q	suang1 q
+區塊鏈	tchy1 khuai4 lien4
+樂跑	lo4 phau3
+二選一	e4 cyen3 i1
+卡	card
+升	liter
+升	litre
+米	meter
+米	metre
+里	mile
+磅	pound
+刀	dollar
+一升	i4 sen1
+一搜	i4 seu1
+一大把	i4 da5 pa3
+車主	tshe1 tcy3
+車車	tshe1 tshe1
+力扣	leetcode
+陸標	lu4 piau1
+更全	ken4 dzyen2
+更高	ken4 kau1
+更快	ken4 khuai5
+更像	ken4 dziang5
+更强	ken4 dziang2
+都要	teu1 iau4
+聽都	thin4 teu1
 赛博	cyber
 一屋	i4 u1
 科一	kho1 i1
@@ -75,8 +159,6 @@ PDF	p d f
 平A流	bin2 a lieu2
 侄儿子	ts4 e0 ts3
 不然	ng5 ts3
-不錯	ng5 tsau4
-不錯	ng5 tsho5
 划水	va2 suei3
 CSGO	c s g o
 叫花子	kau4 fa1 ts3

@@ -2,11 +2,12 @@
 #复	fu4
 ---
 name: "sautungva"
-version: "0.10"
+version: "0.1"
 sort: by_weight
-use_preset_vocabulary: true
-max_phrase_length: 7
-min_phrase_weight: 100
+use_preset_vocabulary: false#true
+vocabulary: new-essay
+#max_phrase_length: 7
+#min_phrase_weight: 10
 import_tables:
   - tcyennie
   #- pedu
@@ -21,7 +22,278 @@ import_tables:
   - stvdztsu
   - stvpendi
   - stvemoji
+  - stvtcyin
+  - stvieuci
+  - stvxauuang
+  - stvtcyencie
+  - stvdzjmow
 ...
+槃	ban2
+鈍	duen5
+夯	xang1
+萇	dzang2
+隰	ci1
+頹	duei2
+捻	nien3
+廿	nien4
+諗	nien4
+蔫	nien1
+輦	nien3
+蹍	nien3
+鯰	nien2
+輾	tsan3
+幔	man4
+謾	man4
+縵	man4
+肓	fang1
+拈	lan1
+奼	tsha5
+壋	tang4||地方
+睢	suei1
+榴	lieu2
+槤	lien2
+崛	tcye4
+冉	zan2
+僭	tcien4
+塞	sai1
+厄	nge4
+棲	tchi1
+孝	xau4
+蝟	uei4
+芡	tchien5
+駿	tcyn4
+捨	sa3
+踹	tshuai5
+揣	tshuai1
+躥	tshuang5
+蝴	vu2
+磣	tshen1
+睫	tchie4
+睫	tcie4
+着	tau3
+聯	lien2||縫
+柔	leu2||累
+膠	keu4||凝固；非漢語源
+咸	ha5||全、都
+宜	i2
+胄	dzeu5
+縐	tseu4
+冑	dzeu5
+銥	i1
+薏	i3
+繹	i4
+噫	i4
+鍬	tchieu1
+鞦	tchieu1
+韆	tchien1
+逐	thieu1
+睫	tcie1
+點	ti1
+咗	tso0	99999
+併	pin4
+骰	deu2
+萸	y2
+鷸	y4
+邸	ti3
+驊	va2
+嬅	va2
+嘩	va2
+觥	kung1
+峪	y4
+泯	min3
+衷	tsung1
+塚	tsung3
+盅	tsung1
+踵	tsung3
+檜	vei5
+頜	ho2
+徊	vai2
+速	su1
+拽	tsuai4
+跩	tsuai3
+芫	ien1
+荽	cy1
+壓	nga4
+惦	tien4
+藜	li2
+礫	li4
+魑	li2
+漓	li2
+唳	li4
+娌	li2
+糲	li4
+戾	li4
+綮	tchi3
+咆	bau2
+鸒	y4
+弁	pien4
+笨	ben5
+藉	tcia4
+藉	tcie4
+佛	fo4
+薈	uei4
+囤	duen2
+豚	duen2
+屯	duen2
+爹	tie1П
+爺	ie2П
+桎	ts4
+梏	ku4
+荑	di2
+荑	i2	1%
+軛	ngo4
+疫	y4
+例	li4
+碩	so4
+穇	tshan3
+咎	dzieu5
+䊆	dzieu5
+浹	ka1
+浹	tcia1
+瀋	sen3
+翔	dziang2
+侷	tcy4
+龘	da2
+殞	yn3
+昀	yn2
+贇	yn4
+餳	dzin2
+醺	cyn1
+宙	dzeu5
+釋	s4
+汁	ts1
+吱	ts1
+肄	i4
+濘	lai1
+黏	nien2
+祈	dzi2
+默	me4
+遍	pien4
+閒	han2
+閑	zien2
+澱	dien5
+戩	tcien3
+吒	tsa1
+垚	iau2
+窈	iau2
+矅	iau4
+曜	iau4
+媧	ua1
+脱	tho1
+脱	the1
+恬	dien2
+錪	tien3
+腼	mien3
+嘓	gue2
+芾	fei4
+芾	fu4
+蜚	fei1
+琲	fei1
+吝	lin4
+顏	ngan2
+扽	tuen4
+噸	tuen1
+頓	tuen4
+燉	duen5
+墩	tuen1
+遁	den5
+惇	tuen1
+惇	ten1
+敦	tuen1
+盹	tuen3
+盹	ten3
+呑	thuen1
+呑	then1
+躉	ten3
+躉	tuen3
+摺	tse1
+​	lin2 khuang1 khung5 ke1
+蛐	tchy1
+蔻	keu4
+蟄	tse1
+祉	ts3
+卮	ts1
+砥	ti3
+滌	di2
+荻	di2
+㲃	tcieu4
+庇	pi4
+芘	pi4
+畀	pi4
+芫	yen2
+荽	suei1
+窕	diau2
+篠	diau2
+苕	diau2
+絛	diau2
+苕	zau2П
+相	ciang4
+話	gua2
+說	srye1
+鹼	tcien3
+姦	tcien1
+澗	tcien1
+濺	tcien4
+諫	tcien4
+瞼	tcien3
+柬	tcien3
+蹇	tcien3
+菅	tcien1
+鑒	tcien4
+姦	kan1
+鐗	tcien3
+翦	tcien3
+緘	tcien3
+蒹	tcien1
+葭	tcia1
+䑝	tcia3
+撳	tchin3
+撳	tshen3
+奘	tsang4
+籟	lai4
+瀬	lai4
+淶	lai2
+嵌	tchien5
+咖	kha1
+伽	tcia1
+咎	dzau5
+蒞	li4
+櫟	li4
+鎘	li4
+棣	li4
+驪	li2
+礪	li4
+喱	li1
+俚	li2
+澧	li3
+罹	li2
+醴	li3
+伉	khang5
+儷	li4
+茁	tso1
+擢	tso4
+涿	tso1
+絀	tshu5
+胙	tso4
+酢	tso4
+鞣	zeu2
+鍒	zeu2
+糅	zeu2
+暃	fei1
+馗	guei2
+傀	guei2
+鎧	khai3
+慨	khai3
+鍇	khai3
+愾	khai5
+湝	kgai1
+喈	khai1
+鐦	khai1
+靄	ngai3
+皚	ngai2
+擎	dzin2
+疊	thie5
+撈	lau1П
 摧	tshuei1
 萃	tshuei5
 淬	tshuei5
@@ -51,7 +323,6 @@ import_tables:
 碭	dang2
 碭	dang5
 讜	tang3
-蠊	lien2
 瑟	se1
 銫	se1
 嗇	se1
@@ -68,7 +339,6 @@ import_tables:
 吩	fen1
 汾	ven2
 蟑	tsang1
-服	vu2
 遛	lieu1
 綹	lieu4
 熘	lieu2
@@ -110,12 +380,10 @@ import_tables:
 斫	to4
 斫	tso4
 𥕢	dzau2
-槎	tsha1
 槎	tsa1
 寧	ni4
 暇	zia2
 瑕	zia2
-疵	tsh1
 茈	ts3
 鐳	luei2
 埒	luei4
@@ -131,7 +399,6 @@ import_tables:
 氡	tung1
 峒	dung2
 崆	khung1
-酩	min2
 酊	tin1
 叮	tin1
 腚	din5
@@ -141,7 +408,6 @@ import_tables:
 潦	liau2
 瞭	liau3
 顫	tshan5П
-埠	bu5
 阜	vu5
 捧	phung3
 寝	tchin3
@@ -199,7 +465,6 @@ import_tables:
 焯	tshau1
 拳	dzya2
 蹶	tchya5
-子	tci3
 粥	tseu1
 個	ko3
 甲	ka1
@@ -255,6 +520,7 @@ import_tables:
 鮭	kuei1
 曰	ye1
 曰	io1
+嶽	io4
 嶽	ye4
 玥	ye4
 噦	ye2
@@ -343,14 +609,14 @@ import_tables:
 侖	luen2
 淪	len2
 淪	luen2
-沒	mo4	10%
+沒	mo4	1%
 間	ka1	1%
 鎳	nie1
 聶	le1
 𥣘	ie1
 壑	ho5
 彆	pie1
-胁	cie1	10%
+胁	cie1	1%
 淩	lin2
 菱	lin2
 綾	lin2
@@ -369,7 +635,6 @@ import_tables:
 霖	lin2
 捏	nie1
 飼	z2
-借	tcia4
 舐	s4
 唆	so1
 娑	so1
@@ -378,7 +643,7 @@ import_tables:
 蒐	seu1
 叟	seu3
 嗖	seu1
-說	so1
+說	so1П
 服	vu2
 岱	tai4
 甙	dai5
@@ -394,12 +659,10 @@ import_tables:
 戧	tshuang5
 牀	dzuang2
 週	tseu1
-一	i4
 糨	tciang4
 殭	tciang1
 上	zang3
 翳	i4
-#qianLai
 瀨	lai4
 熱	nien4
 渹	tchien5
@@ -430,13 +693,11 @@ import_tables:
 氪	khe1
 鈕	nieu3
 裊	niau3
-巧克力	chocolate
 胎	tyre
 恶	o3
 翅	tsh1
 褻	cie4
 搏	po4
-箇	ko3
 亇	ko4
 琨	khuen1
 錕	khuen1
@@ -456,7 +717,7 @@ import_tables:
 燴	vei5
 喙	vei5
 喙	huei5
-誨	vei5
+誨	fei4
 譭	fei3
 諢	ven2
 閽	fen1
@@ -537,12 +798,10 @@ import_tables:
 枷	tcia1
 挾	tcia1
 莢	tcia1
-葭	tcia1
 戛	tcia4
 笳	tcia1
 屆	tcie4
 戒	tcie4
-階	tcie1
 婕	tcie4
 婕	tcie1
 竭	tcie1
@@ -616,9 +875,9 @@ import_tables:
 櫛	ts4
 渚	tsu3
 竺	tsu4
-竺	tu4	10%
+竺	tu4	1%
 筑	tsu1
-蛛	tsu1
+蛛	tcy1
 炷	tcy1
 箸	tcy3
 邳	bei2
@@ -633,7 +892,6 @@ import_tables:
 吠	fei4
 扉	fei1
 啡	fei1
-咖啡	cafe
 腓	vei2
 鐨	fei4
 鯡	fei1
@@ -646,13 +904,6 @@ import_tables:
 攷	khau3
 痰	dzan2
 覺	tciau4
-青銅
-白銀
-黃金
-鑽石
-星耀
-鉑金
-王者
 采	tshai3
 纔	dzai2
 綵	tshai3
@@ -660,7 +911,6 @@ import_tables:
 隴	lung3
 嚨	lung3
 給	tci3
-#給
 嘟	tu1
 篤	tu3
 犢	du5
@@ -672,7 +922,7 @@ import_tables:
 忑	the5
 羰	thang1
 忐	than3
-倀	thang1	10%
+倀	thang1	1%
 倀	tshang1
 唉	ai4
 哎	ai4
@@ -688,7 +938,7 @@ import_tables:
 濡	zu2
 髯	zang2
 攘	zang3
-鎔	zung2
+鎔	yng2
 瓤	zang3
 仞	zen4
 孺	zu2
@@ -743,14 +993,12 @@ import_tables:
 恣	ts4
 糍	dz2
 塊	khuai3||錢的單位	1%
-#更新 淆疊 音
 匣	zia2
 爵	dzye2
 嗟	tcie1
 厥	tcye1
 撅	tcye1
 蹶	tcye1
-崛	dzye2
 譎	tcye1
 彝	i2
 衕	dung2
@@ -823,7 +1071,6 @@ import_tables:
 雇	ku4
 絝	khu5
 轂	ku1
-佈	pu4
 羆	phi1
 糸	s1||[日]絲(丝)
 秘	mi4
@@ -846,11 +1093,10 @@ import_tables:
 苜	mo4
 霂	mo4
 鏌	mo4
-默	mo4k
-黙	mo4k||[日]默
+默	mo4
+黙	mo4||[日]默
 麽	mo3
 脉	mai4
-脈	mai4
 霾	mai2
 売	mai4||[日]賣(卖)
 羙	mei4
@@ -900,10 +1146,9 @@ import_tables:
 螟	min2
 詺	min2
 酩	min2
-翩	phien1
 汴	pien4
 氕	phie1
-丿	phie1	10%
+丿	phie1	1%
 縹	phiau1
 驃	piau1
 剽	biau2
@@ -967,9 +1212,6 @@ import_tables:
 莆	phu3
 僕	bu2
 匍	bu2
-璞	phu3
-濮	phu3
-溥	phu3
 蹼	phu3
 鐠	phu3
 叵	pho3
@@ -1001,7 +1243,6 @@ import_tables:
 汶	ven2
 汶	ven5
 菟	thu5
-#谷字改音
 薊	tci4
 堀	khu1
 堀	ku1
@@ -1109,7 +1350,6 @@ import_tables:
 嘭	phung1
 怦	phung1
 抨	phung1
-澎	bung2
 壇	dan2
 歎	than5
 罈	dan2
@@ -1162,12 +1402,11 @@ import_tables:
 釐	li2
 贓	tsuang1
 贓	tsang1
-彰	tang1	10%
-璋	tang1	10%
-漳	tang4	10%
+彰	tang1	1%
+璋	tang1	1%
+漳	tang4	1%
 嶂	tsang4
-嶂	tang4	10%
-昆	khuen1
+嶂	tang4	1%
 佐	tso3
 咗	tso3
 郴	tshem1
@@ -1192,7 +1431,6 @@ import_tables:
 鍊	lien4
 琳	lin2
 愷	khai3
-蟆	ma2
 肇	dzau5
 迢	diau2
 掰	pan1
@@ -1229,9 +1467,9 @@ import_tables:
 僞	uei3
 悚	sung3
 竦	sung3
-弗	vu2
-氟	vu2
-拂	vu2
+弗	fu4
+氟	fu4
+拂	fu4
 朕	tsen4
 禎	tsen1
 斟	tsen1
@@ -1280,7 +1518,7 @@ import_tables:
 綻	tsan4
 霑	tsan1
 帳	tsang4	90%
-脹	tang4	10%
+脹	tang4	1%
 彰	tsang1
 璋	tsang1
 漳	tsang4
@@ -1311,7 +1549,7 @@ import_tables:
 踔	tsho5
 拙	tso1
 灼	tso4
-濯	dzo5
+濯	dzau5
 詘	tso1
 羣	dzyn2
 簽	tchien1
@@ -1389,7 +1627,6 @@ import_tables:
 堤	ti1
 諦	ti4
 旳	ti3
-邸	di3
 啲	ti1
 嗨	xai1
 后	heu5
@@ -1494,7 +1731,6 @@ import_tables:
 雪	cye1
 謔	cye4
 鱈	cye3
-#分界
 籽	ts3
 孜	ts3
 漬	ts4
@@ -1676,7 +1912,6 @@ import_tables:
 脾	bi2
 疲	bi2
 匕	pi3
-辟	phi1
 闢	phi1
 癖	phi5
 啤	bi2
@@ -1720,7 +1955,7 @@ import_tables:
 荼	du2
 嗯	n3
 嗯	n2
-哼	hng1
+哼	xng4
 學	cio4
 賺	dzyen5
 撰	dzyen5
@@ -1754,7 +1989,6 @@ import_tables:
 薑	tciang1
 傢	tcia1
 萊	lai2
-#old
 歷	li4
 知	ts1
 蜘	ts1
@@ -1770,6 +2004,7 @@ import_tables:
 滋	ts1
 茲	ts1
 置	ts1
+置	ts4
 痴	ts1
 輜	ts1
 執	ts1
@@ -1778,7 +2013,6 @@ import_tables:
 芝	ts1
 趾	ts1
 紫	ts3
-#然	ts3
 紙	ts3
 姊	ts3
 脂	ts3
@@ -1913,7 +2147,6 @@ import_tables:
 譬	pi3
 鄙	pi3
 蔽	pi4
-蓖	pi4
 閉	pi4
 箅	pi4
 痹	pi4
@@ -1938,7 +2171,7 @@ import_tables:
 批	bi2
 弊	bi5
 敝	bi5
-幣	bi5
+幣	pi4
 斃	bi5
 陛	bi5
 被	bi5
@@ -1950,7 +2183,6 @@ import_tables:
 瞇	mi1
 咪	mi1
 迷	mi2
-#稱	mi2
 彌	mi2
 糜	mi2
 眉	mi2
@@ -1999,7 +2231,7 @@ import_tables:
 厘	li2
 狸	li2
 禮	li3
-哩	li3	100000
+哩	li3	10000
 里	li3
 李	li3
 裡	li3
@@ -2069,7 +2301,7 @@ import_tables:
 極	tci4
 及	tci4
 妻	tchi1
-器	tchi1
+器	tchi5
 欺	tchi1
 七	tchi1
 漆	tchi1
@@ -2079,7 +2311,7 @@ import_tables:
 啟	tchi3
 啓	tchi3
 起	tchi3
-祈	tchi3
+祈	tchi3П
 豈	tchi3
 杞	tchi3
 砌	tchi5
@@ -2106,7 +2338,6 @@ import_tables:
 岐	dzi2
 騎	dzi2
 奇	dzi2
-期	dzi2
 其	dzi2
 期	dzi2
 旗	dzi2
@@ -2137,7 +2368,6 @@ import_tables:
 棲	ci1
 犀	ci1
 婿	ci1
-熙	ci1
 惜	ci1
 熙	ci1
 希	ci1
@@ -2191,7 +2421,6 @@ import_tables:
 以	i3
 蟻	i3
 溢	i4
-易	i4
 意	i4
 異	i4
 逸	i4
@@ -2506,7 +2735,7 @@ import_tables:
 敘	dzy5
 緒	dzy5
 署	dzy5
-渠	dzy5
+渠	dzy5	99999
 柱	dzy5
 住	dzy5
 拒	dzy5
@@ -2597,7 +2826,7 @@ import_tables:
 巴	pa1
 芭	pa1
 疤	pa1
-附	pa1	10%
+附	pa1	1%
 茇	pa1
 搏	pa1||叼
 縛	pa1
@@ -2636,7 +2865,7 @@ import_tables:
 朳	ba2
 罷	ba5
 媽	ma1
-嗎	ma1
+嗎	ma1	999999
 抹	ma1
 麻	ma2
 蟆	ma2
@@ -2672,10 +2901,9 @@ import_tables:
 妲	ta4
 達	ta4
 他	tha1
-塔	tha1
-尺	tha1
-赤	tha1
-搭	tha3
+塔	tha3
+尺	tha1	1%
+赤	tha1	1%
 扯	tha3
 沓	tha5
 踏	tha5
@@ -2758,12 +2986,11 @@ import_tables:
 挾	ka1
 嘎	ka1
 間	ka1
-#尕	ka4
+尕	ka4
 胛	ka1
 嫁	ka4
 架	ka4
 掐	kha1
-家	kha1
 卡	kha3
 丫	nga1
 鴨	nga1
@@ -2772,7 +2999,6 @@ import_tables:
 芽	nga2
 啞	nga3
 雅	nga3
-砑	nga4
 軋	nga4
 鍘	nga4
 額	nga4
@@ -2781,23 +3007,16 @@ import_tables:
 蟹	xa1
 瞎	xa1
 哈	xa1
-毳毳	xa1 xa1
 瘕	xa1
 傻	xa3
 嚇	xa4
 蛤	ha2
 下	ha5
-下飯	ha5 van5
 阿	a1
-阿飛	a1 fei1||流氓
-阿婆娘	a1 bo2 niang2||丈母娘
 啊	a1
 於	a0	1%
-筆直	pia1 tsh4
 劈	phia1
 爹	tia1
-爹爹	tia1 tia1
-老爹	lau3 tia1
 滴	tia4
 嗲	tia4
 踢	thia1
@@ -2828,10 +3047,6 @@ import_tables:
 黏	nia1
 惹	nia3
 入	nia4
-入哄	nia4 xung3
-入蟹	nia4 xa3
-入蟹惺	nia4 xa3 cin3
-入褚	nia4 tcyen3
 蝦	cia1
 瞎	cia1
 狹	cia4
@@ -2916,7 +3131,6 @@ import_tables:
 薄	bo5
 簿	bo5
 摸	mo1
-默	mo1
 木	mo1
 磨	mo2
 魔	mo2
@@ -2946,7 +3160,7 @@ import_tables:
 墨	mo4
 多	to1
 腳	to1	50%
-覺	to1	10%
+覺	to1	1%
 躲	to3
 朵	to3
 跺	to4
@@ -3029,7 +3243,6 @@ import_tables:
 瑣	so3
 縮	so3
 塑	so4
-說	so4
 朮	so4
 勺	so4
 芍	so4
@@ -3107,7 +3320,6 @@ import_tables:
 河	ho2
 荷	ho2
 何	ho2
-何咖	ho2 ka1
 和	ho2
 禾	ho2
 賀	ho5
@@ -3125,7 +3337,6 @@ import_tables:
 角	tcio1
 覺	tcio1
 確	tchio5
-#覺	dzio2
 約	io1
 樂	io1
 藥	io4
@@ -3341,7 +3552,6 @@ import_tables:
 確	tchye5
 雀	tchye5
 鵲	tchye5
-#覺	dzye5
 虐	nye4
 瘧	nye4
 薛	cye1
@@ -3394,7 +3604,6 @@ import_tables:
 抬	dai2
 薹	dai2
 大	dai5
-大佬	dai5 lau3
 待	dai5
 代	dai5
 袋	dai5
@@ -3494,7 +3703,6 @@ import_tables:
 拐	kuai3
 怪	kuai4
 快	khuai5
-快樂	khuai5 lo4
 塊	khuai5
 筷	khuai5
 會	khuai5	1%
@@ -3562,8 +3770,8 @@ import_tables:
 廢	fei4
 肺	fei4
 狒	fei4
-惠	fei4
-慧	fei4
+惠	vei5
+慧	vei5
 肥	vei2
 回	vei2
 茴	vei2
@@ -3636,7 +3844,6 @@ import_tables:
 術	suei1
 髓	suei3
 水	suei3
-水壩	suei3 pa4
 碎	suei4
 歲	suei4
 睡	suei4
@@ -3685,7 +3892,7 @@ import_tables:
 偽	uei4
 餵	uei4
 為	uei4
-未	uei4
+未	vei5
 位	uei4
 魏	uei4
 畏	uei4
@@ -3721,12 +3928,9 @@ import_tables:
 鉋	bau5
 冇	mau1
 貓	mau1
-貓兒	mau1 nieu1
-貓兒	mau1 ni1
 毛	mau2
 矛	mau2
 茅	mau2
-茅厠	mau2 s0
 錨	mau2
 卯	mau3
 帽	mau4
@@ -3795,7 +3999,6 @@ import_tables:
 灶	tsau4
 罩	tsau4
 照	tsau4
-錯	tsau4
 造	tsau4
 操	tshau1
 抄	tshau1
@@ -3828,8 +4031,6 @@ import_tables:
 哨	sau4
 潲	sau4
 邵	sau4
-邵東	sau4 tung1
-邵東話	sau4 tung1 va5
 少	sau4
 紹	sau4
 韶	zau2
@@ -3903,7 +4104,7 @@ import_tables:
 刁	tiau1
 雕	tiau1
 貂	tiau1
-鳥	tiau3	10
+鳥	tiau3	1
 屌	tiau3
 掉	tiau4
 吊	tiau4
@@ -3985,7 +4186,7 @@ import_tables:
 妖	iau1
 邀	iau1
 腰	iau1
-要	iau1	10%
+要	iau1	1%
 幺	iau1
 校	iau1
 姚	iau2
@@ -4011,22 +4212,21 @@ import_tables:
 都	teu1
 兜	teu1
 逗	teu1
-逗愛	teu1 ngai4
-周	teu1	10%
-州	teu1	10%
-舟	teu1	10%
-洲	teu1	10%
-宙	teu1	10%
-鄒	teu1	10%
-粥	teu1	10%
+周	teu1	1%
+州	teu1	1%
+舟	teu1	1%
+洲	teu1	1%
+宙	teu1	1%
+鄒	teu1	1%
+粥	teu1	1%
 陡	teu3
 斗	teu3
 抖	teu3
-肘	teu3	10%
+肘	teu3	1%
 鬥	teu4
-晝	teu4	10%
-皺	teu4	10%
-咒	teu4	10%
+晝	teu4	1%
+皺	teu4	1%
+咒	teu4	1%
 偷	theu1
 抽	theu1
 醜	theu3
@@ -4040,11 +4240,9 @@ import_tables:
 仇	deu2
 酬	deu2
 豆	deu5
-豆豉	deu5 z3
 紂	deu5
 樓	leu2
 婁	leu2
-婁底	leu2 ti3
 摟	leu3
 蔞	leu3
 屢	leu3
@@ -4111,13 +4309,11 @@ import_tables:
 寇	kheu5
 扣	kheu5
 歐	ngeu1
-歐	ngeu1
 毆	ngeu1
 嘔	ngeu3
 偶	ngeu3
 藕	ngeu3
 慪	ngeu4
-慪氣	ngeu4 tchi5
 漚	ngeu4
 吼	xeu3
 否	xeu3
@@ -4242,26 +4438,26 @@ import_tables:
 墩	ten1
 敦	ten1
 鈍	ten1
-針	ten1	10%
-珍	ten1	10%
+針	ten1	1%
+珍	ten1	1%
 真	ten1	6%
-蒸	ten1	10%
-徵	ten1	10%
-貞	ten1	10%
-偵	ten1	10%
-正	ten1	10%
+蒸	ten1	1%
+徵	ten1	1%
+貞	ten1	1%
+偵	ten1	1%
+正	ten1	1%
 等	ten3
-枕	ten3	10%
-診	ten3	10%
-疹	ten3	10%
-整	ten3	10%
-鎮	ten4	10%
-振	ten4	10%
-震	ten4	10%
-證	ten4	10%
-症	ten4	10%
-政	ten4	10%
-正	ten4	10%
+枕	ten3	1%
+診	ten3	1%
+疹	ten3	1%
+整	ten3	1%
+鎮	ten4	1%
+振	ten4	1%
+震	ten4	1%
+證	ten4	1%
+症	ten4	1%
+政	ten4	1%
+正	ten4	1%
 頓	ten4
 凳	ten4
 鐙	ten4
@@ -4277,24 +4473,24 @@ import_tables:
 滕	den2
 屯	den2
 豚	den2
-陳	den2	10%
-塵	den2	10%
-澄	den2	10%
-橙	den2	10%
-乘	den2	10%
-承	den2	10%
-丞	den2	10%
-盛	den2	10%
-成	den2	10%
-城	den2	10%
-誠	den2	10%
-沉	den2	10%
+陳	den2	1%
+塵	den2	1%
+澄	den2	1%
+橙	den2	1%
+乘	den2	1%
+承	den2	1%
+丞	den2	1%
+盛	den2	1%
+成	den2	1%
+城	den2	1%
+誠	den2	1%
+沉	den2	1%
 囤	den5
 盾	den5
 鈍	den5
 鄧	den5
-鄭	den5	10%
-陣	den5	10%
+鄭	den5	1%
+陣	den5	1%
 輪	len2
 崙	len2
 倫	len2
@@ -4303,7 +4499,6 @@ import_tables:
 論	len4
 嫩	len4
 尊	tsen1
-幀	tsen1
 幀	tsen1
 錚	tsen1
 甄	tsen1
@@ -4321,7 +4516,7 @@ import_tables:
 徵	tsen1
 貞	tsen1
 偵	tsen1
-正	tsen1
+正	tsen1	1%
 枕	tsen3
 怎	tsen3
 診	tsen3
@@ -4406,7 +4601,6 @@ import_tables:
 神	zen2
 人	zen2
 仁	zen2
-什麼	zen2 mo3				#什 訓讀
 葚	zen5
 甚	zen5
 刃	zen5
@@ -4441,7 +4635,6 @@ import_tables:
 很	xen3
 狠	xen3
 行	hen2
-仍然	hen2 ts3
 痕	hen2
 橫	hen2
 衡	hen2
@@ -4478,7 +4671,6 @@ import_tables:
 評	bin2
 病	bin5
 並	bin5
-名	min2
 民	min2
 明	min2
 名	min2
@@ -4632,9 +4824,6 @@ import_tables:
 因	in1
 陰	in1
 音	in1
-音樂	in1 lo1
-音樂	in1 io1
-音樂	in1 ye1
 姻	in1
 殷	in1
 鸚	in1
@@ -4686,9 +4875,9 @@ import_tables:
 閏	zuen5
 滾	kuen3
 棍	kuen4
-昆	kuen3	1%
-崑	kuen3
-坤	kuen3
+昆	khuen1
+崑	khuen1
+坤	khuen1
 捆	khuen3
 困	khuen5
 睏	khuen5
@@ -4715,7 +4904,6 @@ import_tables:
 傾	tchyn3
 裙	dzyn2
 群	dzyn2
-群主	dzyn2 tcy3
 瓊	dzyn2
 郡	dzyn5
 菌	dzyn5
@@ -4795,43 +4983,43 @@ import_tables:
 俸	vung5
 冬	tung1
 東	tung1
-中	tung1	10%
-忠	tung1	10%
-終	tung1	10%
-鐘	tung1	10%
-鍾	tung1	10%
+中	tung1	1%
+忠	tung1	1%
+終	tung1	1%
+鐘	tung1	1%
+鍾	tung1	1%
 懂	tung3
 董	tung3
 腫	tung3
 種	tung3
 凍	tung4
 棟	tung4
-眾	tung4	10%
-中	tung4	10%
+眾	tung4	1%
+中	tung4	1%
 通	thung1
 熥	thung1
-囪	thung1	10%
-衝	thung1	10%
-舂	thung1	10%
+囪	thung1	1%
+衝	thung1	1%
+舂	thung1	1%
 統	thung3
 桶	thung3
 捅	thung3
-充	thung3	10%
+充	thung3	1%
 痛	thung5
-銃	thung5	10%
-衝	thung5	10%
+銃	thung5	1%
+衝	thung5	1%
 同	dung2
 銅	dung2
 筒	dung2
 桐	dung2
 童	dung2
 瞳	dung2
-蟲	dung2	10%
-重	dung2	10%
+蟲	dung2	1%
+重	dung2	1%
 洞	dung5
 動	dung5
-仲	dung5	10%
-重	dung5	10%
+仲	dung5	1%
+重	dung5	1%
 聾	lung1
 弄	lung1
 農	lung2
@@ -4952,6 +5140,7 @@ import_tables:
 窮	dzyng2
 瓊	dzyng2
 穹	dzyng2П
+穹	tchyng1
 兄	cyng1
 胸	cyng1
 兇	cyng1
@@ -4990,7 +5179,6 @@ import_tables:
 瓣	ban5
 蠻	man2
 晚	man3
-晚晚	man3 man0
 漫	man4
 曼	man4
 饅	man4
@@ -5308,6 +5496,7 @@ import_tables:
 掀	cien1
 顯	cien3
 險	cien3
+鮮	cien3
 現	cien4
 線	cien4
 憲	cien4
@@ -5389,7 +5578,7 @@ import_tables:
 喧	cyen1
 掀	cyen1
 選	cyen3
-鮮	cyen3
+鮮	cyen1
 癬	cyen3
 鮮	cyen3
 絢	cyen4
@@ -5491,51 +5680,49 @@ import_tables:
 宦	vang5
 忘	vang5
 當	tang1
-張	tang1	10%
-章	tang1	10%
-樟	tang1	10%
+張	tang1	3%
+章	tang1	3%
+樟	tang1	3%
 擋	tang3
 檔	tang3
 黨	tang3
-長	tang3	10%
-漲	tang3	10%
-掌	tang3	10%
+長	tang3	3%
+漲	tang3	3%
+掌	tang3	3%
 當	tang4
-瘴	tang4	10%
-帳	tang4	10%
-賬	tang4	10%
-障	tang4	10%
+瘴	tang4	3%
+帳	tang4	3%
+賬	tang4	3%
+障	tang4	3%
 湯	thang1
 昌	thang1
 娼	thang1
 猖	thang1
 躺	thang3
 倘	thang3
-廠	thang3	10%
-趟	thang5	10%
-燙	thang5	10%
-唱	thang5	10%
-倡	thang5	10%
-暢	thang5	10%
+廠	thang3	3%
+趟	thang5	3%
+燙	thang5	3%
+唱	thang5	3%
+倡	thang5	3%
+暢	thang5	3%
 堂	dang2
 棠	dang2
 膛	dang2
 螳	dang2
 唐	dang2
-唐音	dang2 in1
 糖	dang2
 塘	dang2
-長	dang2	10%
-場	dang2	10%
-腸	dang2	10%
-常	dang2	10%
-嘗	dang2	10%
+長	dang2	3%
+場	dang2	3%
+腸	dang2	3%
+常	dang2	3%
+嘗	dang2	3%
 盪	dang5
 氹	dang5
-氹氹	dang5 dang0
-丈	dang5	10%
-杖	dang5	10%
-仗	dang5	10%
+丈	dang5	3%
+杖	dang5	3%
+仗	dang5	3%
 凼	dang5
 郎	lang2
 狼	lang2
@@ -5675,7 +5862,6 @@ import_tables:
 象	ciang4П
 巷	ciang4
 項	ciang4
-詳	ziang2
 詳	ziang2
 降	ziang2
 央	iang1

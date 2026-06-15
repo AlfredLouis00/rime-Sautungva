@@ -1,0 +1,13 @@
+---
+name: "stvtcyencie"
+version: "23.12.5"
+sort: by_weight
+use_preset_vocabulary: false
+max_phrase_length: 7
+min_phrase_weight: 100
+...
+這	ku3
+怎么	ho2 ka4
+怎样	ho2 ka4
+如何	ho2 ka4
+了	li3
